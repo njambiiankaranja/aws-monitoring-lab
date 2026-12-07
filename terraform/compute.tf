@@ -19,6 +19,8 @@ resource "aws_instance" "web" {
   user_data                   = file("${path.module}/web.sh")
   user_data_replace_on_change = true
 
+  depends_on = [aws_ssm_parameter.agent_config]
+
   metadata_options {
     http_tokens = "required"
   }

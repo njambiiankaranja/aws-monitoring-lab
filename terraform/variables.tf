@@ -15,3 +15,7 @@ variable "instance_type" {
   type        = string
   default     = "t3.micro"
 }
+variable "alert_email" {
+  description = "Address that receives alarm emails"
+  type        = string
+}
